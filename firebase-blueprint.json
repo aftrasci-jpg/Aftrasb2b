@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Information about the company and its representative.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "description": "Nom de l'entreprise" },
+        "country": { "type": "string", "description": "Pays" },
+        "address": { "type": "string", "description": "Adresse" },
+        "website": { "type": "string", "description": "Site web (optionnel)" },
+        "representativeName": { "type": "string", "description": "Nom du représentant" },
+        "position": { "type": "string", "description": "Fonction" },
+        "email": { "type": "string", "format": "email", "description": "Email" },
+        "phone": { "type": "string", "description": "Téléphone / WhatsApp" },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "Rôle de l'utilisateur" }
+      },
+      "required": ["companyName", "country", "address", "representativeName", "position", "email", "phone", "role"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Product in the catalog.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Nom du produit" },
+        "category": { "type": "string", "description": "Catégorie du produit" },
+        "description": { "type": "string", "description": "Description du produit" },
+        "imageUrl": { "type": "string", "description": "URL de l'image sur Cloudinary" },
+        "isFeatured": { "type": "boolean", "description": "Produit vedette pour le slider" }
+      },
+      "required": ["name", "category", "imageUrl"]
+    },
+    "LOI": {
+      "title": "Letter of Intent",
+      "description": "Purchase request from a client.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "ID de l'utilisateur ayant envoyé la LOI" },
+        "product": { "type": "string", "description": "Produit demandé" },
+        "quantity": { "type": "string", "description": "Quantité demandée" },
+        "budget": { "type": "string", "description": "Budget indicatif" },
+        "incoterm": { "type": "string", "description": "Incoterm souhaité" },
+        "port": { "type": "string", "description": "Port / Pays de destination" },
+        "deadline": { "type": "string", "description": "Délai de livraison souhaité" },
+        "specifications": { "type": "string", "description": "Spécifications techniques" },
+        "status": { 
+          "type": "string", 
+          "enum": ["En recherche fournisseur", "Offre envoyée", "En négociation", "Fournisseur identifié", "Transaction finalisée"],
+          "description": "Statut de la demande"
+        },
+        "adminResponse": {
+          "type": "object",
+          "properties": {
+            "quantity": { "type": "string" },
+            "incoterm": { "type": "string" },
+            "location": { "type": "string" },
+            "price": { "type": "string" },
+            "delay": { "type": "string" },
+            "attachments": { "type": "array", "items": { "type": "string" } },
+            "message": { "type": "string" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "product", "quantity", "status", "createdAt"]
+    },
+    "ContactRequest": {
+      "title": "Contact Request",
+      "description": "Message from the contact form.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string" },
+        "contactName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "region": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyName", "contactName", "email", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Product catalog"
+    },
+    "/lois/{loiId}": {
+      "schema": "LOI",
+      "description": "Letters of Intent"
+    },
+    "/contactRequests/{requestId}": {
+      "schema": "ContactRequest",
+      "description": "Contact form submissions"
+    }
+  }
+}
